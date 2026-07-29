@@ -1,0 +1,16 @@
+services:
+  cms:
+    # image: cmsopendata/cmssw_10_6_30-slc7_amd64_gcc700
+    image: cmscloud/python-vnc
+    ports:
+      # Syntax: host_port:container_port
+      - 5901:5901
+      - 6080:6080
+      - 52001:8888 # JupyterLab
+    volumes:
+      # - $HOME/.Xauthority:/home/cmsusr/.Xauthority:rw
+      - ./data:/customdata
+    stdin_open: true
+    tty: true
+    # command: /bin/bash
+    # command: /bin/bash -c start_vnc
